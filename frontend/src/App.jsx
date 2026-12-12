@@ -28,6 +28,7 @@ import DraftsOutlined from "@mui/icons-material/DraftsOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 
 import "./App.css";
+import Contacts from "./components/Contacts";
 
 // Sidebar navigation
 const navigation = [
@@ -491,6 +492,9 @@ function App() {
                 <span>Built for smarter email marketing.</span>
               </footer>
             </>
+          ) : activePage === "Contacts" ? (
+            /* Contacts page */
+            <Contacts />
           ) : (
             /* Other pages - temporary placeholders */
             <div className="placeholder-page">
