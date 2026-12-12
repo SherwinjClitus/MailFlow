@@ -20,6 +20,8 @@ import {
   DialogContent,
   DialogActions,
   TextField,
+  Checkbox,
+  FormControlLabel,
 } from "@mui/material";
 
 function Contacts() {
@@ -33,6 +35,7 @@ function Contacts() {
     firstName: "",
     lastName: "",
     email: "",
+    consentGiven: false,
   });
 
   const [saving, setSaving] = useState(false);
@@ -74,6 +77,7 @@ function Contacts() {
       firstName: "",
       lastName: "",
       email: "",
+      consentGiven: false,
     });
     setFormError("");
   };
@@ -101,7 +105,7 @@ function Contacts() {
         firstName: formData.firstName.trim(),
         lastName: formData.lastName.trim(),
         email: formData.email.trim(),
-        consentGiven: false,
+        consentGiven: formData.consentGiven,
       });
 
       await fetchContacts();
@@ -185,6 +189,21 @@ function Contacts() {
             onChange={handleChange}
             margin="normal"
             required
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
+                name="consentGiven"
+                checked={formData.consentGiven}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    consentGiven: e.target.checked,
+                  })
+                }
+              />
+            }
+            label="Contact has given permission to receive marketing emails"
           />
         </DialogContent>
 
