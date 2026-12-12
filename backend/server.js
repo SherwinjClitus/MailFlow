@@ -6,11 +6,12 @@ require("dotenv").config();
 const connectDB = require("./config/db");
 
 const app = express();
+const contactRoutes = require("./routes/contactRoutes");
 
 // Middleware
 app.use(cors());
 app.use(express.json());
-
+app.use("/api/contacts", contactRoutes);
 // Test route
 app.get("/", (req, res) => {
     res.send("MailFlow Backend is running!");
